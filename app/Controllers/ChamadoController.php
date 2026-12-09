@@ -1,21 +1,18 @@
-<?php 
+<?php
 declare(strict_types=1);
 
-class ChamadoController{
-public function index():void{
-    echo "<h2>Logitech Sistemas - Listagem de chamados</h2>";
-    echo "<p> Rota padrão adicionada com sucesso</p>";
-        
-} 
+namespace App\Controllers;
 
-public function criar(): void{
-    echo "<h1> Formulario para novo chamado </h1>";
-    
-}
+use App\Models\Chamado;
 
-public function exibir(string $id = '0'): void{
-    echo "<h2> Detalhes do chamado tecnico #{$id} </h2>";
+class ChamadoController
+{
+    public function index(): void
+    {
+        $chamadoModel = new Chamado();
+        $lista = $chamadoModel->listarTodos();
 
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($lista, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    }
 }
-}
-?>
